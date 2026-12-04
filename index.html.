@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Hilman Maulana | Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background:
+    linear-gradient(rgba(3,8,15,.88), rgba(3,8,15,.94)),
+    url('https://images.unsplash.com/photo-1621768216002-5ac171876625?auto=format&fit=crop&w=1600&q=85');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "$     $     $     $     $     $     $";
+  position: fixed;
+  inset: 20% -10%;
+  z-index: -1;
+  color: rgba(255,196,60,.13);
+  font: 800 65px Orbitron;
+  transform: rotate(-25deg);
+  line-height: 2.5;
+  word-spacing: 20px;
+}
+
+nav {
+  width: 90%;
+  margin: 20px auto;
+  padding: 18px;
+  border: 1px solid #d6a83d;
+  border-radius: 15px;
+  background: rgba(0,0,0,.7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  color: #ffcf55;
+  font: 800 20px Orbitron;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 7px;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: #ffcf55;
+}
+
+.hero {
+  width: 90%;
+  max-width: 1100px;
+  min-height: 75vh;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 35px;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.tag {
+  color: #ffcf55;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  font: 800 clamp(32px, 6vw, 65px)/1.2 Orbitron;
+  margin: 20px 0;
+}
+
+h1 span, .gold {
+  color: #ffcf55;
+}
+
+.hero p {
+  line-height: 1.9;
+  color: #ddd;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: #ffcf55;
+  color: #101010;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px #ffcf5570;
+}
+
+.profile {
+  padding: 30px 20px;
+  text-align: center;
+  background: rgba(8,13,20,.85);
+  border: 1px solid #ffcf55;
+  border-radius: 25px;
+  box-shadow: 0 0 35px #ffcf5515;
+}
+
+.avatar {
+  width: 145px;
+  height: 145px;
+  margin: auto auto 20px;
+  border: 3px solid #ffcf55;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#27394a,#080d14);
+  display: grid;
+  place-items: center;
+  color: #ffcf55;
+  font: 800 42px Orbitron;
+  box-shadow: 0 0 25px #ffcf5530;
+}
+
+.profile h2 {
+  font-size: 19px;
+}
+
+.profile p {
+  margin-top: 8px;
+  color: #ffcf55;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.stat {
+  flex: 1;
+  padding: 13px 5px;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: #ffcf55;
+}
+
+.stat small {
+  color: #ccc;
+}
+
+section {
+  width: 90%;
+  max-width: 1100px;
+  margin: 50px auto;
+}
+
+.title {
+  text-align: center;
+  font: 700 clamp(22px,4vw,34px) Orbitron;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 25px;
+  border: 1px solid #ffffff25;
+  border-radius: 18px;
+  background: rgba(7,13,21,.85);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #ffcf55;
+}
+
+.icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #ffcf55;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.quote {
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid #ffcf55;
+  border-radius: 20px;
+  background: rgba(5,10,17,.9);
+}
+
+.quote p {
+  max-width: 800px;
+  margin: auto;
+  line-height: 2;
+  font-size: 16px;
+}
+
+footer {
+  margin-top: 60px;
+  padding: 30px 15px;
+  text-align: center;
+  background: #03070c;
+  color: #bbb;
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media(max-width:750px) {
+  nav {
+    flex-direction: column;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 35px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .profile {
+    max-width: 420px;
+    width: 100%;
+    margin: auto;
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">HM. PROFILE</div>
+  <div>
+    <a href="#tentang">Tentang</a>
+    <a href="#impian">Impian</a>
+    <a href="#prinsip">Prinsip</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="tag">WELCOME TO MY WORLD</div>
+
+    <h1>M. HILMAN<br><span>MAULANA</span></h1>
+
+    <p>
+      Bukan tentang siapa yang paling cepat sampai,
+      tetapi siapa yang tetap berjuang sampai tujuan.
+      Terus belajar, berani bermimpi, dan jangan lupa
+      bersyukur kepada Tuhan atas setiap nikmat-Nya.
+    </p>
+
+    <a href="#tentang" class="btn">EXPLORE MY PROFILE ↗</a>
+  </div>
+
+  <div class="profile">
+    <div class="avatar">HM</div>
+    <h2>M. HILMAN MAULANA</h2>
+    <p>✦ FUTURE PILOT ✦</p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>17</strong>
+        <small>Umur</small>
+      </div>
+      <div class="stat">
+        <strong>12 TKJ</strong>
+        <small>Kelas</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="tentang">
+  <h2 class="title">ABOUT <span class="gold">ME</span></h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>My Education</h3>
+      <p>
+        Aku adalah siswa kelas 12 TKJ yang ingin terus
+        belajar, menambah ilmu, dan mempersiapkan masa
+        depan yang lebih baik.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏎️</div>
+      <h3>My Hobby</h3>
+      <p>
+        Racing adalah hobiku. Aku menyukai kecepatan,
+        strategi, fokus, dan semangat untuk terus
+        meningkatkan kemampuan.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">✈️</div>
+      <h3>My Dream</h3>
+      <p>
+        Cita-citaku menjadi pilot. Aku ingin menjelajahi
+        langit, membanggakan keluarga, dan meraih impian
+        melalui usaha serta doa.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="impian">
+  <h2 class="title">MY <span class="gold">DREAMS</span></h2>
+
+  <div class="quote">
+    <p>
+      “Bermimpilah setinggi langit, tetapi tetaplah
+      rendah hati. Setiap perjalanan membutuhkan usaha,
+      kesabaran, doa, dan keberanian untuk mencoba lagi.”
+    </p>
+    <br>
+    <span class="gold">DREAM BIG • WORK HARD • STAY HUMBLE</span>
+  </div>
+</section>
+
+<section id="prinsip">
+  <h2 class="title">MY LIFE <span class="gold">PRINCIPLES</span></h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🤲</div>
+      <h3>Bertakwa kepada Tuhan</h3>
+      <p>
+        Menjaga ibadah, berbuat baik, dan mengingat bahwa
+        segala kemampuan serta kesempatan merupakan
+        nikmat dan amanah dari Tuhan.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌤️</div>
+      <h3>Menikmati Nikmat-Nya</h3>
+      <p>
+        Belajar menikmati hidup dengan rasa syukur.
+        Menghargai keluarga, kesehatan, waktu, ilmu,
+        dan setiap kesempatan yang diberikan Tuhan.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💎</div>
+      <h3>Usaha dan Tawakal</h3>
+      <p>
+        Berusaha semaksimal mungkin, berdoa dengan
+        sungguh-sungguh, menerima hasil dengan lapang
+        dada, dan terus memperbaiki diri.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="quote">
+    <p>
+      “Jangan terlalu sibuk mengejar dunia sampai lupa
+      bersyukur atas kehidupan yang sedang dijalani.
+      Nikmati prosesnya, jaga takwa, perbanyak kebaikan,
+      dan tetap berjuang untuk masa depan.”
+    </p>
+    <br>
+    <span class="gold">BERSYUKUR • BERUSAHA • BERDOA • BERTAKWA</span>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span class="gold">M. HILMAN MAULANA</span></p>
+  <p>Created with ambition, faith, and gratitude.</p>
+  <p>“Tetap bertakwa dan nikmati setiap nikmat Tuhan.”</p>
+</footer>
+
+</body>
+</html>
